@@ -1,0 +1,28 @@
+[project]
+name = "todo-py"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Arman Hosseini",email = "armanhosseini878787@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "sqlalchemy (>=2.0.44,<3.0.0)",
+    "python-dotenv (>=1.2.1,<2.0.0)"
+]
+
+[tool.poetry]
+packages = [
+    {include = "framework", from = "src"},
+    {include = "todo", from = "src"}
+]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "pytest (>=9.0.1,<10.0.0)"
+]
