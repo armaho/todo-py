@@ -25,7 +25,8 @@ class AlchemyUnitOfWork(UnitOfWork):
             self.__session.close()
 
     def commit(self) -> None:
-        self.__session.commit()
+        if self.__ref == 1:
+            self.__session.commit()
 
     def rollback(self) -> None:
         self.__session.rollback()

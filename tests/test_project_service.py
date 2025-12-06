@@ -24,6 +24,8 @@ def test_insert_and_get_project(in_memory_uow: UnitOfWork):
                                  description="fuck this i wanna die", 
                                  uow=in_memory_uow)
         
+        in_memory_uow.commit()
+
         assert project.id == 1
 
         p = in_memory_uow.project_repo.get(1)
