@@ -26,5 +26,4 @@ class AlchemyRepository(Generic[TEntity]):
 
     def insert(self, entity: TEntity) -> None:
         self._session.add(entity)
-        print(f"idddddddddddd: {entity.id}")
 
