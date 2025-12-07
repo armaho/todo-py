@@ -1,10 +1,11 @@
 from abc import ABC, abstractmethod
 
-from todo.persistence.repo import ProjectRepository
+from todo.persistence.repo import ProjectRepository, TaskRepository
 
 
 class UnitOfWork(ABC):
     project_repo: ProjectRepository
+    task_repo: TaskRepository
 
     @abstractmethod
     def rollback(self) -> None:
@@ -20,3 +21,4 @@ class UnitOfWork(ABC):
     def __exit__(self, *args) -> None:
         self.rollback()
     
+

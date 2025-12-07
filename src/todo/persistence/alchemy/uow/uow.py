@@ -1,6 +1,6 @@
 from sqlalchemy.orm import sessionmaker
 
-from todo.persistence.alchemy.repo import AlchemyProjectRepository
+from todo.persistence.alchemy.repo import AlchemyProjectRepository, AlchemyTaskRepository
 from todo.persistence.uow import UnitOfWork
 
 
@@ -13,20 +13,21 @@ class AlchemyUnitOfWork(UnitOfWork):
         if self.__ref == 0:
             self.__session = self.__session_factory()
             self.project_repo = AlchemyProjectRepository(self.__session)
+            self.task_repo = AlchemyTaskRepository(self.__session)
 
         self.__ref += 1
+
         return super().__enter__()
 
     def __exit__(self, *args) -> None:
-        self.__ref -= 1
-
-        if self.__ref == 0:
+        if self.__ref == 1:
             super().__exit__(*args)
             self.__session.close()
 
+        self.__ref -= 1
+
     def commit(self) -> None:
-        if self.__ref == 1:
-            self.__session.commit()
+        self.__session.commit()
 
     def rollback(self) -> None:
         self.__session.rollback()
