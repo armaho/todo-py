@@ -9,6 +9,7 @@ def main():
     match sys.argv[1]:
         case "-c":
             from todo.cli import start_console
+            print("Warning: CLI is deprecated")
             start_console()
         case "-s":
             from todo.webapi.server import start_server
