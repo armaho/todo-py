@@ -24,7 +24,15 @@ class AlchemyRepository(Generic[TEntity]):
 
         return entity
 
+    def get_all(self) -> list[TEntity]:
+        return self._session.query(self.__model__).all()
+
     def insert(self, entity: TEntity) -> None:
         self._session.add(entity)
-        print(f"idddddddddddd: {entity.id}")
+
+    def delete(self, entity: TEntity) -> None:
+        self._session.delete(entity)
+
+    def delete_by_id(self, id: int) -> None: 
+        self.delete(self.get(id))
 

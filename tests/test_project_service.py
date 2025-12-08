@@ -5,7 +5,8 @@ from sqlalchemy.orm import sessionmaker
 from todo.persistence.alchemy import AlchemyUnitOfWork
 from todo.persistence.model import Project
 from todo.persistence.uow import UnitOfWork
-from todo.service.project import insert_project, get_project
+from todo.service import project
+from todo.service.project import insert_project
 from todo.persistence.alchemy.mapping import metadata
 
 
@@ -24,6 +25,8 @@ def test_insert_and_get_project(in_memory_uow: UnitOfWork):
                                  description="fuck this i wanna die", 
                                  uow=in_memory_uow)
         
+        in_memory_uow.commit()
+
         assert project.id == 1
 
         p = in_memory_uow.project_repo.get(1)
@@ -31,4 +34,4 @@ def test_insert_and_get_project(in_memory_uow: UnitOfWork):
         assert p.id == 1
         assert p.name == "todo project"
         assert p.description == "fuck this i wanna die"
-        
+
