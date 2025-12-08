@@ -4,20 +4,27 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
 from todo.config import get_env, NotConfiguredError
-from todo.persistence.alchemy import metadata, AlchemyUnitOfWork
+
+_session_factory = None
 
 
-db_url: str
-try:
-    db_url = get_env("DB_URL")
-except NotConfiguredError as nce:
-    print(f"error: {nce}")
-    sys.exit(1)
+def get_session_factory() -> sessionmaker:
+    global _session_factory
+    if _session_factory is None:
+        db_url: str
+        try:
+            db_url = get_env("DB_URL")
+        except NotConfiguredError as nce:
+            print(f"error: {nce}")
+            sys.exit(1)
 
+        engine = create_engine(db_url, echo=True)
+        _session_factory = sessionmaker(bind=engine)
 
-engine = create_engine(db_url, echo=True)
-metadata.create_all(engine)
-session_factory = sessionmaker(bind=engine)
+    return _session_factory
+
 
 def get_uow():
-    return AlchemyUnitOfWork(session_factory)
+    from todo.persistence.alchemy import AlchemyUnitOfWork
+
+    return AlchemyUnitOfWork(get_session_factory())
