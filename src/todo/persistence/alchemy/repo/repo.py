@@ -36,3 +36,6 @@ class AlchemyRepository(Generic[TEntity]):
     def delete_by_id(self, id: int) -> None: 
         self.delete(self.get(id))
 
+    def count(self) -> int:
+        return self._session.query(self.__model__).count()
+

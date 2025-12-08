@@ -18,6 +18,7 @@ def insert_task(name: str, description: str, deadline: date,
 def delete_task(_id, uow: UnitOfWork) -> None:
     with uow:
         uow.task_repo.delete_by_id(_id)
+        uow.commit()
 
 
 def update_task(task_id: int, 

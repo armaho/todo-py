@@ -14,3 +14,6 @@ def get_env(name: str) -> str:
 
     return conf
 
+def get_env_int(name: str):
+    return int(get_env(name))
+

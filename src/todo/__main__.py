@@ -1,10 +1,13 @@
 import sys
 import todo.job.close_tasks
+from todo.validation.alchemy import setup_validation_alchemy
 
 def main():
     if len(sys.argv) < 2:
         print("Usage: python -m todo [-c | -s]")
         sys.exit(1)
+
+    setup_validation_alchemy()
 
     match sys.argv[1]:
         case "-c":
