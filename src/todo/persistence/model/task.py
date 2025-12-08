@@ -22,5 +22,6 @@ class Task(Entity):
     name: str
     description: str
     deadline: date
+    closed_at: date | None = field(default=None, init=False)
     status: TaskStatus = TaskStatus.TODO
     project: Project = field(init=False)

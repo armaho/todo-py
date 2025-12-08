@@ -35,6 +35,7 @@ tasks = Table(
         Column("status", sqlalchemy.Enum(TaskStatus), 
                nullable=False, default=TaskStatus.TODO),
         Column("deadline", DateTime, nullable=True),
+        Column("closed_at", DateTime, nullable=True),
         Column("project_id", Integer, ForeignKey("projects.id"), nullable=False))
 
 mapper_registry.map_imperatively(

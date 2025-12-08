@@ -1,5 +1,5 @@
 from todo.cli import start_console
-
+import todo.job.close_tasks
 
 def main():
     start_console()
