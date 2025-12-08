@@ -4,4 +4,4 @@ from todo.persistence.repo import Repository
 
 
 class TaskRepository(Repository[Task], Protocol):
-    pass
+    def get_all_unclosed_tasks_with_missed_deadline(self) -> list[Task]: ...

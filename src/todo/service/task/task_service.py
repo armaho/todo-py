@@ -1,7 +1,7 @@
-from datetime import date
+from datetime import date, datetime
 from typing import Any
 
-from todo.persistence.model.task import Task
+from todo.persistence.model.task import Task, TaskStatus
 from todo.persistence.uow import UnitOfWork
 
 
@@ -35,4 +35,11 @@ def update_task(task_id: int,
 
     return task
 
-
+def close_pending_tasks(uow: UnitOfWork) -> None:
+    with uow:
+        tasks = uow.task_repo.get_all_unclosed_tasks_with_missed_deadline()
+        for t in tasks:
+            t.status = TaskStatus.DONE
+            t.closed_at = datetime.now()
+        
+        uow.commit()
